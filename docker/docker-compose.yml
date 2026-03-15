@@ -1,0 +1,32 @@
+services:
+  claude-app:
+    build: .
+    environment:
+      - CLAUDE_CONFIG_DIR=/claude-config
+    volumes:
+      # Mount your active claude-switch session (read-only — credentials never baked into image)
+      # Change 'enterprise' to 'pro' to use your pro account
+      - ${HOME}/.claude-switch/enterprise:/claude-config:ro
+      # Mount your project source for live editing
+      - .:/app
+    stdin_open: true
+    tty: true
+    command: claude
+
+  # If you want to auto-switch between accounts based on which is active:
+  claude-app-auto:
+    build: .
+    environment:
+      - CLAUDE_CONFIG_DIR=/claude-config
+    volumes:
+      # Use claude-switch's active account — reads symlink from host
+      - ${HOME}/.claude-switch:/claude-switch:ro
+    stdin_open: true
+    tty: true
+    # Entrypoint reads the active account from host and sets config dir
+    entrypoint: >
+      sh -c "
+        ACTIVE=$$(cat /claude-switch/active 2>/dev/null || echo enterprise);
+        export CLAUDE_CONFIG_DIR=/claude-switch/$$ACTIVE;
+        exec claude
+      "
