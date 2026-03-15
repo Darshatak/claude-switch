@@ -2,6 +2,40 @@
 
 Cross-platform Claude account switcher. Seamlessly switch between two accounts in one terminal — macOS, Linux, Windows, and Raspberry Pi.
 
+## The Problem
+
+Claude Pro and Enterprise accounts have usage limits. When you hit the limit mid-session, Claude stops responding and you have to wait for the quota to reset — breaking your flow and killing productivity.
+
+The native Claude Code CLI stores only **one login at a time**. Switching accounts means logging out, opening a browser, logging back in, and losing your terminal context. There's no built-in way to have two accounts ready and jump between them instantly.
+
+**claude-switch solves this** by keeping each account's session in its own isolated directory and toggling between them with a single command — no browser, no re-login, no lost context. Two seconds to switch, then back to work.
+
+## Use Cases
+
+- **Hit your daily limit?** Swap to your second account and keep going instantly
+- **Separate work and personal** Claude accounts on the same machine
+- **Team setups** — one account per project or client, switch based on what you're working on
+- **Docker / CI pipelines** — mount the right account's session into a container without baking credentials into the image
+- **Raspberry Pi / home servers** — run Claude on low-power devices using whichever account has remaining quota
+
+## Pros & Cons
+
+### Pros
+- **Zero re-login** — sessions are saved once, reused forever
+- **2-second switch** — one command, no browser prompt
+- **Cross-platform** — identical workflow on macOS, Linux, Windows, Raspberry Pi
+- **Docker-native** — mount sessions as read-only volumes, credentials never in the image
+- **No API keys needed** — works with browser-based Claude login (Pro, Enterprise, Teams)
+- **Lightweight** — single Node.js file, zero dependencies
+
+### Cons
+- **Manual swap** — you notice the rate limit, then run `claude-switch swap` yourself (no fully automatic background detection in interactive mode)
+- **Two accounts required** — only useful if you actually have more than one Claude account
+- **Session expiry** — if Claude's auth token expires you'll need to re-run `claude-switch setup account1` for that account
+- **Not for API keys** — this manages browser-login sessions, not `ANTHROPIC_API_KEY` tokens (use the API directly for that)
+
+---
+
 ## Install
 
 **macOS / Linux / Raspberry Pi**
