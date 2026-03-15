@@ -1,0 +1,23 @@
+{
+  "name": "claude-switch",
+  "version": "1.0.0",
+  "description": "Cross-platform Claude account switcher — seamlessly switch between Enterprise and Pro accounts",
+  "bin": {
+    "claude-switch": "./bin/claude-switch.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT",
+  "keywords": [
+    "claude",
+    "anthropic",
+    "cli",
+    "account-switcher",
+    "rate-limit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/darshatakvyas/claude-switch.git"
+  }
+}
