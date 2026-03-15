@@ -5,8 +5,8 @@ services:
       - CLAUDE_CONFIG_DIR=/claude-config
     volumes:
       # Mount your active claude-switch session (read-only — credentials never baked into image)
-      # Change 'enterprise' to 'pro' to use your pro account
-      - ${HOME}/.claude-switch/enterprise:/claude-config:ro
+      # Change 'account1' to 'account2' to use your second account
+      - ${HOME}/.claude-switch/account1:/claude-config:ro
       # Mount your project source for live editing
       - .:/app
     stdin_open: true
@@ -26,7 +26,7 @@ services:
     # Entrypoint reads the active account from host and sets config dir
     entrypoint: >
       sh -c "
-        ACTIVE=$$(cat /claude-switch/active 2>/dev/null || echo enterprise);
+        ACTIVE=$$(cat /claude-switch/active 2>/dev/null || echo account1);
         export CLAUDE_CONFIG_DIR=/claude-switch/$$ACTIVE;
         exec claude
       "

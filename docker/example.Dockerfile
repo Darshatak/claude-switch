@@ -20,11 +20,11 @@ COPY . .
 # ── 4. Example: use Claude in a script ────────────────────────────────────
 # RUN claude -p "review this code" --output-format json > review.json
 # This works at build time if you pass credentials via BuildKit secret:
-# docker build --secret id=claude_config,src=$HOME/.claude-switch/enterprise .
+# docker build --secret id=claude_config,src=$HOME/.claude-switch/account1 .
 # Then in Dockerfile: RUN --mount=type=secret,id=claude_config,target=/claude-config claude ...
 
 # ── 5. At runtime, mount credentials ──────────────────────────────────────
-# docker run -v ~/.claude-switch/enterprise:/claude-config:ro your-image
+# docker run -v ~/.claude-switch/account1:/claude-config:ro your-image
 
 EXPOSE 3000
 CMD ["node", "server.js"]
@@ -38,5 +38,5 @@ CMD ["node", "server.js"]
 #     environment:
 #       - CLAUDE_CONFIG_DIR=/claude-config
 #     volumes:
-#       - ${HOME}/.claude-switch/enterprise:/claude-config:ro
+#       - ${HOME}/.claude-switch/account1:/claude-config:ro
 # ─────────────────────────────────────────────────────────────────────────────

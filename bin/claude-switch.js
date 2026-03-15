@@ -10,8 +10,8 @@ const { spawnSync } = require('child_process');
 const SWITCH_DIR = path.join(os.homedir(), '.claude-switch');
 const ACTIVE_FILE = path.join(SWITCH_DIR, 'active');
 const ACCOUNTS = {
-  enterprise: path.join(SWITCH_DIR, 'enterprise'),
-  pro:        path.join(SWITCH_DIR, 'pro'),
+  account1: path.join(SWITCH_DIR, 'account1'),
+  account2: path.join(SWITCH_DIR, 'account2'),
 };
 
 // Ensure dirs exist on first run
@@ -25,7 +25,7 @@ const CLAUDE_CMD = IS_WIN ? 'claude.cmd' : 'claude';
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 function getActive() {
   try { return fs.readFileSync(ACTIVE_FILE, 'utf8').trim(); }
-  catch { return 'enterprise'; }
+  catch { return 'account1'; }
 }
 
 function setActive(acct) {
@@ -51,7 +51,7 @@ function runClaude(args, acct) {
 function printStatus() {
   const active = getActive();
   console.log(`\nActive: ${active.toUpperCase()}\n`);
-  for (const name of ['enterprise', 'pro']) {
+  for (const name of ['account1', 'account2']) {
     const ok    = isConfigured(name);
     const dot   = ok ? '●' : '○';
     const note  = ok ? '(configured)' : `(not setup — run: claude-switch setup ${name})`;
@@ -68,12 +68,12 @@ Claude Account Switcher  v1.0.0
 Cross-platform — macOS · Linux · Windows · Raspberry Pi
 
 FIRST-TIME SETUP (run once per account):
-  claude-switch setup enterprise    Log in with enterprise account
-  claude-switch setup pro           Log in with pro account
+  claude-switch setup account1      Log in with your first account
+  claude-switch setup account2      Log in with your second account
 
 DAILY USAGE:
   claude-switch                     Launch Claude (active account)
-  claude-switch swap                Toggle enterprise ↔ pro
+  claude-switch swap                Toggle between account1 ↔ account2
   claude-switch status              Show which account is active
 
 PASSING ARGS TO CLAUDE:
@@ -84,8 +84,8 @@ SHORTCUTS:  swap = sw = s    status = st
 
 HOW IT WORKS:
   Each account's session is stored in a separate directory:
-    ~/.claude-switch/enterprise/
-    ~/.claude-switch/pro/
+    ~/.claude-switch/account1/
+    ~/.claude-switch/account2/
   The CLAUDE_CONFIG_DIR env var is set before launching Claude,
   so no re-login is needed after initial setup. Works identically
   on macOS, Linux, Windows (PowerShell), and ARM (Raspberry Pi).
@@ -98,9 +98,9 @@ const [,, cmd = '', ...rest] = process.argv;
 switch (cmd.toLowerCase()) {
 
   case 'setup': {
-    const acct = (rest[0] || 'enterprise').toLowerCase();
+    const acct = (rest[0] || 'account1').toLowerCase();
     if (!ACCOUNTS[acct]) {
-      console.error(`Unknown account "${acct}". Valid values: enterprise, pro`);
+      console.error(`Unknown account "${acct}". Valid values: account1, account2`);
       process.exit(1);
     }
     console.log(`\nOpening browser to log into ${acct.toUpperCase()} account...\n`);
@@ -112,7 +112,7 @@ switch (cmd.toLowerCase()) {
   case 'swap':
   case 'sw':
   case 's': {
-    const next = getActive() === 'enterprise' ? 'pro' : 'enterprise';
+    const next = getActive() === 'account1' ? 'account2' : 'account1';
     setActive(next);
     console.log(`✓ Switched to: ${next.toUpperCase()}`);
     if (!isConfigured(next)) {

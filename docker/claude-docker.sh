@@ -9,7 +9,7 @@ SWITCH_DIR="$HOME/.claude-switch"
 ACTIVE_FILE="$SWITCH_DIR/active"
 
 # Read which account is active
-ACTIVE=$(cat "$ACTIVE_FILE" 2>/dev/null || echo "enterprise")
+ACTIVE=$(cat "$ACTIVE_FILE" 2>/dev/null || echo "account1")
 CONFIG_DIR="$SWITCH_DIR/$ACTIVE"
 
 if [ ! -d "$CONFIG_DIR" ] || [ -z "$(ls -A "$CONFIG_DIR" 2>/dev/null)" ]; then
